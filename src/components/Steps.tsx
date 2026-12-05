@@ -1,4 +1,3 @@
-/* eslint-disable max-len */
 import Rectangle from './Rectangle';
 import { useMediaQuery } from '../utils/useMediaQuery';
 

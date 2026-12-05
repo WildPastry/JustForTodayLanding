@@ -1,4 +1,3 @@
-/* eslint-disable max-len */
 const Footer: React.FC = (): React.JSX.Element => {
   // Get current date
   const currentDate: number = new Date().getFullYear();

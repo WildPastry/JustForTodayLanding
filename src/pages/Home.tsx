@@ -1,4 +1,3 @@
-/* eslint-disable max-len */
 import { FaArrowRight, FaStairs } from 'react-icons/fa6';
 import Badges from '../components/Badges';
 import Reflections from '../components/Reflections';

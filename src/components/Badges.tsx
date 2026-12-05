@@ -1,4 +1,3 @@
-/* eslint-disable max-len */
 import appleStoreBadge from './../assets/img/apple.svg';
 import googeStoreBadge from './../assets/img/google.svg';
 
