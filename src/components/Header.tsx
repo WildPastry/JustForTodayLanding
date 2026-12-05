@@ -16,7 +16,7 @@ const Header: React.FC = (): React.JSX.Element => {
 
   return (
     <section className='bg-darkBlue'>
-      <div className='flex flex-row items-center justify-between px-8 py-5 max-w-screen-xl m-auto'>
+      <div className='flex flex-row items-center justify-between px-8 py-5 max-w-7xl m-auto'>
         {/* Logo */}
         <NavLink to={'/home'}>
           <Logo />
