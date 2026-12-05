@@ -1,181 +1,195 @@
 /* Local fonts */
-@import url('fonts.css');
+@import url('fonts.css') layer(base);
 
 /* Tailwind */
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import 'tailwindcss';
+@config '../tailwind.config.js';
 
-:root {
-  /* Shared variables */
-  --background: #2c2c54;
-  --darkBlue: #131324;
-  --midBlue: #2b5b7b;
-  --spotBlue: #47a0d9;
-  --text: #ffffff;
-
-  /* Theme setup */
-  background-color: var(--background);
-  color: var(--text);
-  font-synthesis: none;
-  text-rendering: optimizeLegibility;
+/* Keep v3's default sans stack; v4.3 changed it */
+@theme {
+  --font-sans:
+    ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
+    'Segoe UI Symbol', 'Noto Color Emoji';
 }
 
-/* Default styles */
-html,
-body,
-#root {
-  height: 100%;
-}
+/*
+ * Site CSS sits in Tailwind's layers so utilities still win over it, as they
+ * did in v3: unlayered CSS would beat every Tailwind layer.
+ */
+@layer base {
+  :root {
+    /* Shared variables */
+    --background: #2c2c54;
+    --darkBlue: #131324;
+    --midBlue: #2b5b7b;
+    --spotBlue: #47a0d9;
+    --text: #ffffff;
 
-p {
-  font-family: 'InterLight';
-  letter-spacing: 0.3px;
-}
+    /* Theme setup */
+    background-color: var(--background);
+    color: var(--text);
+    font-synthesis: none;
+    text-rendering: optimizeLegibility;
+  }
 
-a {
-  color: var(--spotBlue);
-  font-family: 'InterLight';
-  text-decoration: none;
-}
+  /* Default styles */
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
 
-a:hover,
-a.active {
-  color: var(--text);
-}
+  p {
+    font-family: 'InterLight';
+    letter-spacing: 0.3px;
+  }
 
-a.active:hover {
-  cursor: default;
-}
+  a {
+    color: var(--spotBlue);
+    font-family: 'InterLight';
+    text-decoration: none;
+  }
 
-ul,
-li {
-  color: var(--text);
-  font-family: 'InterLight';
-  text-decoration: none;
-}
+  a:hover,
+  a.active {
+    color: var(--text);
+  }
 
-h1,
-h2,
-h3 {
-  letter-spacing: 0.3px;
-}
+  a.active:hover {
+    cursor: default;
+  }
 
-h1 {
-  font-family: 'SpaceMonoBold';
-}
+  ul,
+  li {
+    color: var(--text);
+    font-family: 'InterLight';
+    text-decoration: none;
+  }
 
-h2 {
-  font-family: 'InterBold';
-}
+  h1,
+  h2,
+  h3 {
+    letter-spacing: 0.3px;
+  }
 
-h3 {
-  font-family: 'InterRegular';
-}
+  h1 {
+    font-family: 'SpaceMonoBold';
+  }
 
-h4 {
-  font-family: 'InterRegular';
+  h2 {
+    font-family: 'InterBold';
+  }
+
+  h3 {
+    font-family: 'InterRegular';
+  }
+
+  h4 {
+    font-family: 'InterRegular';
+  }
 }
 
 /* Hamburger menu */
-.hamburger {
-  background-color: transparent;
-  border: 0;
-  color: inherit;
-  cursor: pointer;
-  display: inline-block;
-  font: inherit;
-  height: 24px;
-  margin: 0;
-  overflow: visible;
-  text-transform: none;
-  transition-duration: 0.15s;
-  transition-property: opacity, filter;
-  transition-timing-function: linear;
-}
+@layer components {
+  .hamburger {
+    background-color: transparent;
+    border: 0;
+    color: inherit;
+    cursor: pointer;
+    display: inline-block;
+    font: inherit;
+    height: 24px;
+    margin: 0;
+    overflow: visible;
+    text-transform: none;
+    transition-duration: 0.15s;
+    transition-property: opacity, filter;
+    transition-timing-function: linear;
+  }
 
-.hamburger:hover,
-.hamburger.is-active:hover {
-  opacity: 0.7;
-}
+  .hamburger:hover,
+  .hamburger.is-active:hover {
+    opacity: 0.7;
+  }
 
-.hamburger.is-active .hamburger-inner,
-.hamburger.is-active .hamburger-inner::before,
-.hamburger.is-active .hamburger-inner::after {
-  background-color: #ffffff;
-}
+  .hamburger.is-active .hamburger-inner,
+  .hamburger.is-active .hamburger-inner::before,
+  .hamburger.is-active .hamburger-inner::after {
+    background-color: #ffffff;
+  }
 
-.hamburger-box {
-  display: inline-block;
-  height: 24px;
-  position: relative;
-  width: 30px;
-}
+  .hamburger-box {
+    display: inline-block;
+    height: 24px;
+    position: relative;
+    width: 30px;
+  }
 
-.hamburger-inner {
-  display: block;
-  margin-top: -2px;
-  top: 50%;
-}
+  .hamburger-inner {
+    display: block;
+    margin-top: -2px;
+    top: 50%;
+  }
 
-.hamburger-inner,
-.hamburger-inner::before,
-.hamburger-inner::after {
-  background-color: #ffffff;
-  border-radius: 4px;
-  height: 3px;
-  position: absolute;
-  transition-duration: 0.15s;
-  transition-property: transform;
-  transition-timing-function: ease;
-  width: 30px;
-}
+  .hamburger-inner,
+  .hamburger-inner::before,
+  .hamburger-inner::after {
+    background-color: #ffffff;
+    border-radius: 4px;
+    height: 3px;
+    position: absolute;
+    transition-duration: 0.15s;
+    transition-property: transform;
+    transition-timing-function: ease;
+    width: 30px;
+  }
 
-.hamburger-inner::before,
-.hamburger-inner::after {
-  content: '';
-  display: block;
-}
+  .hamburger-inner::before,
+  .hamburger-inner::after {
+    content: '';
+    display: block;
+  }
 
-.hamburger-inner::before {
-  top: -10px;
-}
+  .hamburger-inner::before {
+    top: -10px;
+  }
 
-.hamburger-inner::after {
-  bottom: -10px;
-}
+  .hamburger-inner::after {
+    bottom: -10px;
+  }
 
-.hamburger--emphatic {
-  overflow: hidden;
-}
+  .hamburger--emphatic {
+    overflow: hidden;
+  }
 
-.hamburger--elastic .hamburger-inner {
-  top: 2px;
-  transition-duration: 0.275s;
-  transition-timing-function: cubic-bezier(0.68, -0.55, 0.265, 1.55);
-}
+  .hamburger--elastic .hamburger-inner {
+    top: 2px;
+    transition-duration: 0.275s;
+    transition-timing-function: cubic-bezier(0.68, -0.55, 0.265, 1.55);
+  }
 
-.hamburger--elastic .hamburger-inner::before {
-  top: 10px;
-  transition: opacity 0.125s 0.275s ease;
-}
+  .hamburger--elastic .hamburger-inner::before {
+    top: 10px;
+    transition: opacity 0.125s 0.275s ease;
+  }
 
-.hamburger--elastic .hamburger-inner::after {
-  top: 20px;
-  transition: transform 0.275s cubic-bezier(0.68, -0.55, 0.265, 1.55);
-}
+  .hamburger--elastic .hamburger-inner::after {
+    top: 20px;
+    transition: transform 0.275s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+  }
 
-.hamburger--elastic.is-active .hamburger-inner {
-  transform: translate3d(0, 10px, 0) rotate(135deg);
-  transition-delay: 0.075s;
-}
+  .hamburger--elastic.is-active .hamburger-inner {
+    transform: translate3d(0, 10px, 0) rotate(135deg);
+    transition-delay: 0.075s;
+  }
 
-.hamburger--elastic.is-active .hamburger-inner::before {
-  opacity: 0;
-  transition-delay: 0s;
-}
+  .hamburger--elastic.is-active .hamburger-inner::before {
+    opacity: 0;
+    transition-delay: 0s;
+  }
 
-.hamburger--elastic.is-active .hamburger-inner::after {
-  transform: translate3d(0, -20px, 0) rotate(-270deg);
-  transition-delay: 0.075s;
+  .hamburger--elastic.is-active .hamburger-inner::after {
+    transform: translate3d(0, -20px, 0) rotate(-270deg);
+    transition-delay: 0.075s;
+  }
 }

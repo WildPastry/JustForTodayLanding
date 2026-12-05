@@ -6,6 +6,10 @@ on:
 jobs:
   bump-versions:
     runs-on: ubuntu-latest
+    # Push the bump and close superseded Dependabot PRs; nothing else
+    permissions:
+      contents: write
+      pull-requests: write
 
     steps:
       - name: Checkout code
@@ -13,59 +17,79 @@ jobs:
         with:
           token: ${{ secrets.GITHUB_TOKEN }}
 
-      - name: Use Node.js 20
+      - name: Use Node.js 24
         uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 24
           cache: npm
 
       - name: Git config
+        env:
+          GIT_EMAIL: ${{ secrets.GH_ADMIN_EMAIL }}
+          GIT_NAME: ${{ secrets.GH_ADMIN_USERNAME }}
         run: |
-          git config --global user.email "${{ secrets.GH_ADMIN_EMAIL }}"
-          git config --global user.name "${{ secrets.GH_ADMIN_USERNAME }}"
+          git config --global user.email "$GIT_EMAIL"
+          git config --global user.name "$GIT_NAME"
 
       - name: Install dependencies
         run: |
-          npm install -g npm-check-updates
+          npm install -g npm-check-updates@23.1.1
 
+      # Stay inside each ^ range (patch only for 0.x): a breaking bump needs a hand-made PR.
+      # Skip releases younger than 7 days, the window in which hijacked versions are usually pulled.
       - name: Check for updates
         run: |
-          ncu -u
+          ncu -u --target semver --cooldown 7
 
       - name: Check working directory
         id: check_dir
         run: |
-          if [[ -n $(git status --porcelain) ]]; then
-            echo "Files ready to commit, run the next job."
+          if [[ -n "$(git status --porcelain)" ]]; then
+            echo "Changes detected"
             echo "status=true" >> $GITHUB_OUTPUT
           else
-            echo "Working directory clean, exit the job."
+            echo "No changes detected"
             echo "status=false" >> $GITHUB_OUTPUT
           fi
 
-      - name: Bump versions
+      # No --force: a peer conflict fails the job instead of being committed
+      - name: Install updated packages
+        if: "${{ steps.check_dir.outputs.status == 'true' }}"
+        run: npm install
+
+      # Nothing is pushed unless the site still builds and lints
+      - name: Verify build and lint
         if: "${{ steps.check_dir.outputs.status == 'true' }}"
         run: |
-          npm i --force
-          git add .
-          git commit -m "Automated version control"
-          git push origin ${{ github.ref_name }}
-          GITHUB_TOKEN="${{ secrets.GITHUB_TOKEN }}"
-            REPO_OWNER="${{ github.repository_owner }}"
-            REPO_NAME="${{ github.event.repository.name }}"
+          npm run build
+          npm run lint
 
-            PR_LIST=$(curl -s -X GET \
+      # Close only Dependabot PRs into this branch: the list endpoint has no label filter,
+      # so an unfiltered loop closes every open PR, people's included
+      - name: Bump versions
+        if: "${{ steps.check_dir.outputs.status == 'true' }}"
+        env:
+          REF_NAME: ${{ github.ref_name }}
+          REPO: ${{ github.repository }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          git add .
+          git commit -m "build(deps): take the newest in-range releases" \
+            -m "Run by the Bump versions workflow: ncu --target semver, then build and lint passed."
+          git push origin "$REF_NAME"
+
+          PR_LIST=$(curl -s -X GET \
+            -H "Authorization: Bearer $GITHUB_TOKEN" \
+            -H "Accept: application/vnd.github.v3+json" \
+            "https://api.github.com/repos/$REPO/pulls?state=open&base=$REF_NAME&per_page=100")
+
+          for PR in $(echo "$PR_LIST" | jq -r '.[] | select(.user.login == "dependabot[bot]") | .number'); do
+            curl -s -X PATCH \
               -H "Authorization: Bearer $GITHUB_TOKEN" \
               -H "Accept: application/vnd.github.v3+json" \
-              "https://api.github.com/repos/$REPO_OWNER/$REPO_NAME/pulls?state=open&labels=dependencies")
-
-            for PR in $(echo "$PR_LIST" | jq -r '.[].number'); do
-              curl -s -X POST \
-                -H "Authorization: Bearer $GITHUB_TOKEN" \
-                -H "Accept: application/vnd.github.v3+json" \
-                -d '{"state": "closed"}' \
-                "https://api.github.com/repos/$REPO_OWNER/$REPO_NAME/pulls/$PR"
-            done
+              -d '{"state": "closed"}' \
+              "https://api.github.com/repos/$REPO/pulls/$PR"
+          done
 
       - name: Skipping version bump
         if: "${{ steps.check_dir.outputs.status == 'false' }}"

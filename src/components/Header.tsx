@@ -1,9 +1,8 @@
-/* eslint-disable max-len */
 import Logo from './Logo';
 import { NavLink } from 'react-router-dom';
 import { useState } from 'react';
 
-const Header: React.FC = (): JSX.Element => {
+const Header: React.FC = (): React.JSX.Element => {
   // Component settings
   const [showMenu, setShowMenu] = useState(false);
 
@@ -16,7 +15,7 @@ const Header: React.FC = (): JSX.Element => {
 
   return (
     <section className='bg-darkBlue'>
-      <div className='flex flex-row items-center justify-between px-8 py-5 max-w-screen-xl m-auto'>
+      <div className='flex flex-row items-center justify-between px-8 py-5 max-w-7xl m-auto'>
         {/* Logo */}
         <NavLink to={'/home'}>
           <Logo />
@@ -38,8 +37,8 @@ const Header: React.FC = (): JSX.Element => {
         </ul>
         <button
           className={`hamburger hamburger--elastic z-30 min674:hidden ${activeClass}`}
-          type='button'
-          onClick={() => toggleMenu()}>
+          onClick={() => toggleMenu()}
+          type='button'>
           <span className='hamburger-box'>
             <span className='hamburger-inner' />
           </span>

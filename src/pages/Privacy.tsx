@@ -1,20 +1,21 @@
-const Privacy: React.FC = (): JSX.Element => {
+const Privacy: React.FC = (): React.JSX.Element => {
   return (
     <section className='w-700 m-auto max783:w-auto'>
       <div className='mb-5 min674:my-10'>
         <h2 className='text-2xl text-center'>Privacy statement</h2>
       </div>
-      <p className='text:md min674:text-xl leading-8'>
-        JustForToday respects your privacy and is committed to protecting your
-        personal information. This Privacy Statement outlines how we collect,
-        use, and safeguard your data when you use our mobile application.
+      <p className='min674:text-xl leading-8 min674:leading-7'>
+        OnlyReflections respects your privacy and is committed to protecting
+        your personal information. This Privacy Statement outlines how we
+        collect, use, and safeguard your data when you use our mobile
+        application.
       </p>
       <hr className='h-px my-10 bg-gray-600 border-0' />
       <div className='mb-10'>
         <h3 className='text-lg text-spotBlue mb-2'>DATA COLLECTION</h3>
         <p className='text-md'>
-          We want to reassure our users that JustForToday does not collect any
-          personal data or information from you while you use our mobile
+          We want to reassure our users that OnlyReflections does not collect
+          any personal data or information from you while you use our mobile
           application. We do not gather any data about your device, usage
           patterns, or any other information that could potentially identify
           you.
@@ -46,17 +47,17 @@ const Privacy: React.FC = (): JSX.Element => {
         <h3 className='text-lg text-spotBlue mb-2'>CONTACT US</h3>
         <p className='text-md mb-2'>
           If you have any questions or concerns regarding this Privacy Statement
-          or the privacy practices of JustForToday, please contact us
-          <a className='ml-1' href='mailto:justfortoday@mikeparker.co.nz'>
+          or the privacy practices of OnlyReflections, please contact us
+          <a className='ml-1' href='mailto:onlyreflections@mikeparker.co.nz'>
             here
           </a>
           .
         </p>
         <p className='text-md'>
-          By using JustForToday, you signify your acceptance of this Privacy
+          By using OnlyReflections, you signify your acceptance of this Privacy
           Statement. If you do not agree to this Privacy Statement, please
           refrain from using our mobile application. Thank you for trusting
-          JustForToday with your privacy.
+          OnlyReflections with your privacy.
         </p>
       </div>
     </section>

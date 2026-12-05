@@ -1,11 +1,10 @@
-/* eslint-disable max-len */
 import { FaArrowRight, FaStairs } from 'react-icons/fa6';
 import Badges from '../components/Badges';
 import Reflections from '../components/Reflections';
 import Steps from '../components/Steps';
 import Traditions from '../components/Traditions';
 
-const Home: React.FC = (): JSX.Element => {
+const Home: React.FC = (): React.JSX.Element => {
   return (
     <section>
       <h1

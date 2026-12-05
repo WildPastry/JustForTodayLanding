@@ -2,7 +2,7 @@ import React from 'react';
 import Rectangle from './Rectangle';
 import { useMediaQuery } from '../utils/useMediaQuery';
 
-const Traditions: React.FC = (): JSX.Element => {
+const Traditions: React.FC = (): React.JSX.Element => {
   const defaultScreen = useMediaQuery('(min-width: 460px)');
 
   const getHeight = (): string => {
