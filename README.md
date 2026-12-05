@@ -1,5 +1,5 @@
 # JustForTodayLanding
-Landing page for JustForToday
+Landing page for OnlyReflections
 
 ## Development
 

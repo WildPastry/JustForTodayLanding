@@ -8,10 +8,10 @@ const Terms: React.FC = (): React.JSX.Element => {
       <p className='text:md min674:text-xl leading-8 min674:leading-7 mb-4'>
         These Terms and Conditions constitute a legally binding agreement made
         between you, whether personally or on behalf of an entity (“you”) and
-        JUSTFORTODAY (“we,” “us” or “our”), concerning your access to and use of
-        the JUSTFORTODAY mobile application (collectively, the “App”). You agree
-        that by accessing the App, you have read, understood, and agree to be
-        bound by all of these Terms and Conditions.
+        ONLYREFLECTIONS (“we,” “us” or “our”), concerning your access to and use
+        of the ONLYREFLECTIONS mobile application (collectively, the “App”). You
+        agree that by accessing the App, you have read, understood, and agree to
+        be bound by all of these Terms and Conditions.
       </p>
       <p className='text:md min674:text-xl leading-8 min674:leading-7'>
         If you do not agree with all of these Terms and Conditions, then you are
