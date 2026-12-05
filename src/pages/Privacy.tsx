@@ -4,7 +4,7 @@ const Privacy: React.FC = (): React.JSX.Element => {
       <div className='mb-5 min674:my-10'>
         <h2 className='text-2xl text-center'>Privacy statement</h2>
       </div>
-      <p className='text:md min674:text-xl leading-8 min674:leading-7'>
+      <p className='min674:text-xl leading-8 min674:leading-7'>
         OnlyReflections respects your privacy and is committed to protecting
         your personal information. This Privacy Statement outlines how we
         collect, use, and safeguard your data when you use our mobile

@@ -1,4 +1,3 @@
-/* eslint-disable max-len */
 import Logo from './Logo';
 import { NavLink } from 'react-router-dom';
 import { useState } from 'react';
@@ -38,8 +37,8 @@ const Header: React.FC = (): React.JSX.Element => {
         </ul>
         <button
           className={`hamburger hamburger--elastic z-30 min674:hidden ${activeClass}`}
-          type='button'
-          onClick={() => toggleMenu()}>
+          onClick={() => toggleMenu()}
+          type='button'>
           <span className='hamburger-box'>
             <span className='hamburger-inner' />
           </span>

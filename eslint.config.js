@@ -2,7 +2,7 @@ import reactRefresh from 'eslint-plugin-react-refresh';
 import wildpastry from '@wildpastry/eslint-config';
 
 export default [
-  { ignores: ['dist', '**/models', 'src/vite-env.d.ts'] },
+  { ignores: ['dist', '**/models'] },
   ...wildpastry,
   // The shared config has type-aware rules, so every file needs a TS program
   {
@@ -22,5 +22,7 @@ export default [
         { allowConstantExport: true }
       ]
     }
-  }
+  },
+  // A triple-slash reference is not a comment, and --fix would break it
+  { files: ['src/vite-env.d.ts'], rules: { 'spaced-comment': 'off' } }
 ];
