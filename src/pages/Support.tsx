@@ -1,7 +1,7 @@
 /* eslint-disable max-len */
 import { HiWrenchScrewdriver } from 'react-icons/hi2';
 
-const Support: React.FC = (): JSX.Element => {
+const Support: React.FC = (): React.JSX.Element => {
   return (
     <section className='w-700 m-auto max783:w-auto'>
       <div className='mb-5 min674:my-10'>

@@ -1,4 +1,4 @@
-const Privacy: React.FC = (): JSX.Element => {
+const Privacy: React.FC = (): React.JSX.Element => {
   return (
     <section className='w-700 m-auto max783:w-auto'>
       <div className='mb-5 min674:my-10'>

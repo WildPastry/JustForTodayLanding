@@ -3,7 +3,7 @@ import Logo from './Logo';
 import { NavLink } from 'react-router-dom';
 import { useState } from 'react';
 
-const Header: React.FC = (): JSX.Element => {
+const Header: React.FC = (): React.JSX.Element => {
   // Component settings
   const [showMenu, setShowMenu] = useState(false);
 

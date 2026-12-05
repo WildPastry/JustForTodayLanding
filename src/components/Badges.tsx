@@ -2,7 +2,7 @@
 import appleStoreBadge from './../assets/img/apple.svg';
 import googeStoreBadge from './../assets/img/google.svg';
 
-const Badges: React.FC = (): JSX.Element => {
+const Badges: React.FC = (): React.JSX.Element => {
   return (
     <section className='max515:flex max515:flex-col'>
       <div className='align-bottom inline-block me-10 max515:mb-5 max515:m-auto'>

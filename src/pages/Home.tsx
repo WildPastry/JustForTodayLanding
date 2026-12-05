@@ -5,7 +5,7 @@ import Reflections from '../components/Reflections';
 import Steps from '../components/Steps';
 import Traditions from '../components/Traditions';
 
-const Home: React.FC = (): JSX.Element => {
+const Home: React.FC = (): React.JSX.Element => {
   return (
     <section>
       <h1

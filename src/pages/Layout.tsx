@@ -3,7 +3,7 @@ import Footer from '../components/Footer';
 import Header from '../components/Header';
 import { Outlet } from 'react-router-dom';
 
-const Layout: React.FC = (): JSX.Element => {
+const Layout: React.FC = (): React.JSX.Element => {
   return (
     <main className='h-full w-full flex flex-col'>
       <Header />
