@@ -26,7 +26,7 @@ const Badges: React.FC = (): React.JSX.Element => {
           <img
             className='h-12 min460:h-16'
             src={googeStoreBadge}
-            alt='Googe Store Badge'
+            alt='Google Store Badge'
           />
         </a>
       </div>
