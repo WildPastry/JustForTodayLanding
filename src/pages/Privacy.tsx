@@ -13,27 +13,47 @@ const Privacy: React.FC = (): React.JSX.Element => {
       <hr className='h-px my-10 bg-gray-600 border-0' />
       <div className='mb-10'>
         <h3 className='text-lg text-spotBlue mb-2'>DATA COLLECTION</h3>
-        <p className='text-md'>
-          We want to reassure our users that OnlyReflections does not collect
-          any personal data or information from you while you use our mobile
-          application. We do not gather any data about your device, usage
-          patterns, or any other information that could potentially identify
-          you.
+        <p className='text-md mb-4'>
+          OnlyReflections does not ask for your name, email address or any other
+          personal information, and it has no accounts. It shows no advertising
+          and does not track you.
         </p>
+        <p className='text-md mb-2'>
+          To stay up to date, the app checks for updates with Expo, the service
+          we use to deliver them. Each check sends:
+        </p>
+        <ul className='text-md list-disc pl-6'>
+          <li>
+            a random ID for this install of the app. It is made on your device,
+            is not tied to you or your device's hardware, and changes if you
+            reinstall the app;
+          </li>
+          <li>your device's IP address, as every internet request does;</li>
+          <li>whether you use iOS or Android, and which version of the app;</li>
+          <li>
+            if an update stopped the app from starting, the error message and
+            which updates failed.
+          </li>
+        </ul>
       </div>
       <div className='mb-10'>
         <h3 className='text-lg text-spotBlue mb-2'>DATA USAGE</h3>
         <p className='text-md'>
-          Since we do not collect any data, we do not use your personal
-          information for any purpose.
+          The update check is used to deliver updates and fixes, to count how
+          many installs run each version, and to tell us when an update stops
+          the app from starting. We do not use it to identify you.
         </p>
       </div>
       <div className='mb-10'>
         <h3 className='text-lg text-spotBlue mb-2'>DATA SHARING</h3>
         <p className='text-md'>
-          We do not share any data, personal or otherwise, with third parties.
-          Your information is not disclosed, sold, or rented to any external
-          entities.
+          We do not sell, rent or share your information. Expo receives the
+          update check described above as our service provider, and handles it
+          only to deliver updates on our behalf. Expo's
+          <a className='mx-1' href='https://expo.dev/privacy'>
+            privacy policy
+          </a>
+          covers how it keeps that information.
         </p>
       </div>
       <div className='mb-10'>

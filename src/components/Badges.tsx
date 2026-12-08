@@ -13,7 +13,7 @@ const Badges: React.FC = (): React.JSX.Element => {
           <img
             className='h-12 min460:h-16'
             src={appleStoreBadge}
-            alt='Apple Store Badge'
+            alt='Download on the App Store'
           />
         </a>
       </div>
@@ -26,7 +26,7 @@ const Badges: React.FC = (): React.JSX.Element => {
           <img
             className='h-12 min460:h-16'
             src={googeStoreBadge}
-            alt='Google Store Badge'
+            alt='Get it on Google Play'
           />
         </a>
       </div>
