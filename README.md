@@ -1,4 +1,4 @@
-# JustForTodayLanding
+# OnlyReflectionsLanding
 Landing page for OnlyReflections
 
 ## Development

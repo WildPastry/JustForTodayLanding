@@ -7,7 +7,7 @@ const Badges: React.FC = (): React.JSX.Element => {
       <div className='align-bottom inline-block me-10 max515:mb-5 max515:m-auto'>
         <a
           className='align-bottom inline-block'
-          href='https://apps.apple.com/us/app/justfortoday/id6479473282'
+          href='https://apps.apple.com/us/app/onlyreflections/id6479473282'
           target='_blank'
           rel='noopener noreferrer'>
           <img
